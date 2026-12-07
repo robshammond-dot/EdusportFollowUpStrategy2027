@@ -64,6 +64,19 @@
   .body a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
   html{scroll-behavior:smooth;}
   section,h3[id]{scroll-margin-top:16px;}
+  .toc{border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 34px;background:#f8fafd;}
+  .toc h2{border:none;padding:0;margin:0 0 4px;}
+  .toc .sub{margin:4px 0 12px;}
+  .toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;}
+  .toc li{break-inside:avoid;padding:5px 0;font-size:14px;}
+  .toc li .n{display:inline-block;width:28px;font-weight:800;color:var(--green);}
+  .toc ul{list-style:none;margin:2px 0 0 28px;padding:0;}
+  .toc ul li{padding:3px 0;font-size:13.5px;}
+  .body .toc a{text-decoration:none;}
+  .body .toc a:hover{text-decoration:underline;}
+  .yours{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;}
+  .toc .key{margin:12px 0 0;font-size:13px;color:var(--grey);}
+  @media (max-width:700px){.toc ol{columns:1;}}
   footer{background:#f5f7fb;padding:18px 28px;text-align:center;font-size:12px;color:var(--grey);border-top:1px solid var(--line);}
   @media (max-width:700px){.grid,.grid.three{grid-template-columns:1fr;}.hero h1{font-size:30px;}table.qa{font-size:12.5px;}}
   @media print{body{background:#fff;}.page{box-shadow:none;margin:0;border-radius:0;}.print-btn{display:none;}section{break-inside:avoid;}}
@@ -86,6 +99,32 @@
   <div class="leadstrip">For discussion early in January. Nothing changes in Fresh until we've agreed it together.</div>
 
   <div class="body">
+
+    <nav class="toc" id="index">
+      <h2>Index</h2>
+      <p class="sub">Click any section to jump to it.</p>
+      <ol>
+        <li><span class="n">01</span><a href="#s01">Where We Are Now</a></li>
+        <li><span class="n">02</span><a href="#s02">What We Want to Improve</a></li>
+        <li><span class="n">03</span><a href="#s03">The Plan in Four Layers</a>
+          <ul>
+            <li><a href="#layer2">Layer 2: Who does the qualifying</a><span class="yours">Your idea</span></li>
+            <li><a href="#layer4">Layer 4: After the quote</a><span class="yours">Your idea</span></li>
+            <li><a href="#mechanism">What sends each email</a></li>
+          </ul>
+        </li>
+        <li><span class="n">04</span><a href="#s04">The Luxury Track</a><span class="yours">Your idea</span></li>
+        <li><span class="n">05</span><a href="#s05">One Look for Every Email</a></li>
+        <li><span class="n">06</span><a href="#s06">Template Clean-up</a></li>
+        <li><span class="n">07</span><a href="#s07">Subject Lines</a><span class="yours">Your idea</span></li>
+        <li><span class="n">08</span><a href="#s08">Draft: The New "Your Enquiry" Email</a></li>
+        <li><span class="n">09</span><a href="#s09">What the Research Says</a></li>
+        <li><span class="n">10</span><a href="#s10">How We'll Know It's Working</a></li>
+        <li><span class="n">11</span><a href="#s11">Decisions for January</a></li>
+        <li><span class="n">12</span><a href="#s12">Proposed Order of Work</a></li>
+      </ol>
+      <p class="key"><span class="yours">Your idea</span> marks where the ideas you raised, Nicky, come into the plan.</p>
+    </nav>
 
     <section id="s01">
       <h2><span class="num">01</span>Where We Are Now</h2>
@@ -231,7 +270,7 @@
           </ul>
         </div>
       </div>
-      <p>To make this work, luxury enquiries need a tag or field in Fresh so they stay out of the standard sequences. I'll check what Fresh allows before we decide how to set it up.</p>
+      <p>To make this work, luxury clients need a tag in Fresh so they stay out of the standard sequences. We'll <a href="#s11">decide on the tag</a> together, and I'll check how best to keep tagged clients out of the sequences.</p>
     </section>
 
     <section id="s05">
@@ -353,7 +392,7 @@
       <table class="qa">
         <tr><th>Question</th><th>Why it matters</th></tr>
         <tr><td>What counts as <a href="#layer2">qualified</a>?</td><td>The point where a consultant starts quoting.</td></tr>
-        <tr><td>How do we define a <a href="#s04">luxury client</a>, and who looks after them?</td><td>Decides who gets the personal track and which consultant owns it.</td></tr>
+        <tr><td>How do we define a <a href="#s04">luxury client</a>, which tag we use, and who looks after them?</td><td>Decides who gets the personal track and which consultant owns it.</td></tr>
         <tr><td>Does the "Your enquiry" email go out straight away, or after the first missed call?</td><td>Straight away catches people while they're keen. After a call keeps the personal touch first.</td></tr>
         <tr><td><a href="#layer4">Day 8 for the tactics email, or Day 3?</a></td><td>Day 3 is our best-performing follow-up. Day 8 is where replies drop.</td></tr>
         <tr><td>Which events, if any, get <a href="#s06">their own sequence</a>?</td><td>Everything else follows its sport. A short list keeps the number of sequences manageable.</td></tr>
@@ -366,7 +405,7 @@
       <p class="sub">January 2027</p>
       <ol class="steps">
         <li><strong>Week 1:</strong> talk this through and agree the <a href="#s11">decisions above</a>.</li>
-        <li><strong>Week 2:</strong> take the baseline numbers from Fresh, <a href="#s06">map the current follow-up sequences to sports</a>, check whether Fresh can support a luxury tag, and test the "Your enquiry" workflow email before it goes live.</li>
+        <li><strong>Week 2:</strong> take the baseline numbers from Fresh, <a href="#s06">map the current follow-up sequences to sports</a>, set up the luxury tag so tagged clients stay out of the standard sequences, and test the "Your enquiry" workflow email before it goes live.</li>
         <li><strong>Week 3:</strong> rewrite the emails, design the new banners and send them for review.</li>
         <li><strong>Week 4:</strong> pilot on one sport, then roll out across the rest.</li>
       </ol>
