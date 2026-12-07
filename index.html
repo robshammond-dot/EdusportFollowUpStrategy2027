@@ -28,12 +28,12 @@
   .sub{color:var(--grey);font-size:13.5px;margin:6px 0 16px;}
   p,li{font-size:14px;}
   .callout{border-radius:12px;padding:16px 18px;margin:16px 0;font-size:14px;}
-  .callout strong{display:block;margin-bottom:4px;color:var(--navy);}
+  .callout > strong:first-child{display:block;margin-bottom:4px;color:var(--navy);}
   .callout.info{background:#eaf2fc;border:1px solid #cfe0f7;}
   .callout.good{background:var(--green-light);border:1px solid #cdeedb;}
-  .callout.good strong{color:var(--green);}
+  .callout.good > strong:first-child{color:var(--green);}
   .callout.warn{background:#fff6e6;border:1px solid #f3ddad;}
-  .callout.warn strong{color:#9a6b00;}
+  .callout.warn > strong:first-child{color:#9a6b00;}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
   .grid.three{grid-template-columns:1fr 1fr 1fr;}
   .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px;}
@@ -77,6 +77,18 @@
   .yours{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;}
   .toc .key{margin:12px 0 0;font-size:13px;color:var(--grey);}
   @media (max-width:700px){.toc ol{columns:1;}}
+  .spot{border:2px solid var(--green);border-radius:14px;padding:18px 20px;margin:18px 0;background:var(--green-light);}
+  .spot .label{display:inline-block;background:var(--green);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:999px;margin-bottom:8px;}
+  .spot h3{margin:0 0 10px;font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--navy);}
+  .spot .flow{display:flex;gap:8px;align-items:stretch;margin:4px 0 14px;flex-wrap:wrap;}
+  .spot .step{flex:1;min-width:120px;background:#fff;border:1px solid #cdeedb;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--grey);}
+  .spot .step b{display:block;color:var(--green);font-size:13px;}
+  .spot .step.hot{background:var(--navy);border-color:var(--navy);color:#dbe7f7;box-shadow:0 4px 14px rgba(3,78,161,.25);}
+  .spot .step.hot b{color:#5ee0a0;}
+  .spot .arrow{align-self:center;color:var(--green);font-weight:800;}
+  .spot p{margin:0 0 8px;}
+  table.qa tr.hot td{background:var(--green-light);}
+  table.qa tr.hot td:first-child{border-left:4px solid var(--green);}
   footer{background:#f5f7fb;padding:18px 28px;text-align:center;font-size:12px;color:var(--grey);border-top:1px solid var(--line);}
   @media (max-width:700px){.grid,.grid.three{grid-template-columns:1fr;}.hero h1{font-size:30px;}table.qa{font-size:12.5px;}}
   @media print{body{background:#fff;}.page{box-shadow:none;margin:0;border-radius:0;}.print-btn{display:none;}section{break-inside:avoid;}}
@@ -110,7 +122,7 @@
           <ul>
             <li><a href="#layer2">Layer 2: Who does the qualifying</a><span class="yours">Your idea</span></li>
             <li><a href="#layer4">Layer 4: After the quote</a></li>
-            <li><a href="#tactics">Where "Let's talk tactics" fits</a><span class="yours">Your idea</span></li>
+            <li><a href="#tactics">🎯 Where "Let's talk tactics" fits</a><span class="yours">Your idea</span></li>
             <li><a href="#mechanism">What sends each email</a></li>
           </ul>
         </li>
@@ -211,14 +223,23 @@
         <tr><th>When</th><th>What</th></tr>
         <tr><td class="day">Day 0</td><td>Quote sent, with a personal note or call from the consultant. No change.</td></tr>
         <tr><td class="day">Day 3</td><td>"Just checking in": did it arrive, does it look right, any questions. Plus one line: "Prefer to talk it through? Book a 30-minute call."</td></tr>
-        <tr><td class="day">Day 8</td><td>"Let's talk tactics" replaces "Still thinking about". It's about adjusting the trip (new dates, a different package, a bigger group), with Book your call as the main button. Replies drop from about 26% to 20% after the first follow-up, so this is where a fresh reason to reply helps most.</td></tr>
+        <tr class="hot"><td class="day">Day 8</td><td><strong>"Let's talk tactics"</strong> replaces "Still thinking about". It's about adjusting the trip (new dates, a different package, a bigger group), with Book your call as the main button. Replies drop from about 26% to 20% after the first follow-up, so this is where a fresh reason to reply helps most.</td></tr>
         <tr><td class="day">Days 9 to 11</td><td>A consultant call, only for high-value quotes that still haven't replied.</td></tr>
         <tr><td class="day">Day 13</td><td>"Final call". The only email that mentions availability, and only when it's true. It closes politely: "I'll keep your file open."</td></tr>
         <tr><td class="day">After</td><td>Where the consultant knows why, they close with that lost reason, or move it to <strong>Quote Parked</strong> with a future task if the client wants more time. Anything left closes through Auto-Close, which keeps the system tidy. Lost goes into the Lost Journey.</td></tr>
       </table>
-      <div class="callout info" id="tactics">
-        <strong>Where "Let's talk tactics" fits</strong>
-        You suggested it as the first follow-up after the quote. I've placed it second, on Day 8. Day 3 is already our strongest follow-up (around 26% to 28% replies), and replies drop to about 20% after it, so Day 8 is where a fresh reason to reply helps most. Day 3 still offers the call, in one line. If we'd rather lead with it, it swaps into Day 3; it's one of our <a href="#s11">decisions for January</a>.
+      <div class="spot" id="tactics">
+        <span class="label">Your idea</span>
+        <h3>🎯 Where "Let's Talk Tactics" Fits</h3>
+        <div class="flow">
+          <div class="step"><b>Day 3</b>Just checking in</div>
+          <div class="arrow">&rarr;</div>
+          <div class="step hot"><b>Day 8</b>Let's talk tactics, with Book your call</div>
+          <div class="arrow">&rarr;</div>
+          <div class="step"><b>Day 13</b>Final call</div>
+        </div>
+        <p>You suggested it as the first follow-up after the quote. I've placed it second, on Day 8. Day 3 is already our strongest follow-up (around 26% to 28% replies), and replies drop to about 20% after it, so Day 8 is where a fresh reason to reply helps most. Day 3 still offers the call, in one line.</p>
+        <p>If we'd rather lead with it, it swaps into Day 3; it's one of our <a href="#s11">decisions for January</a>.</p>
       </div>
       <h3 id="mechanism">What sends each email</h3>
       <p>Fresh gives us two ways to send automated emails, and each can do something the other can't:</p>
